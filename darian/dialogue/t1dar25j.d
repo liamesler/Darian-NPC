@@ -21,15 +21,10 @@ CHAIN T1DAR25J darianvolo
  @3
 EXTERN SARVOLO 9
 
-INTERJECT_COPY_TRANS3 FINSOL01 27 T1DarSolFinal
-== T1DAR25J IF ~InParty("T1Dar") !StateCheck("T1Dar",CD_STATE_NOTVALID) Global("T1DarRomanceActive","GLOBAL",2)~ THEN ~~
-== T1DAR25J IF ~InParty("T1Dar") !StateCheck("T1Dar",CD_STATE_NOTVALID) !Global("T1DarRomanceActive","GLOBAL",2)~ THEN ~~
-END
-
 EXTEND_BOTTOM FINSOL01 27
-IF ~InParty("T1Dar") OR(3) Global("T1DarRomanceActive","GLOBAL",1) Global("T1DarRomanceActive","GLOBAL",0) Global("T1DarRomanceActive","GLOBAL",3) Global("T1DarFinSol","GLOBAL",0)~ DO ~SetGlobal("T1DarFinSol","GLOBAL",1)~ EXTERN T1DAR25J T1DarFinSol1
-IF ~InParty("T1Dar") Global("T1DarRomanceActive","GLOBAL",2) Global("T1DarPregnant","GLOBAL",0) Global("T1DarFinSol","GLOBAL",0)~ DO ~SetGlobal("T1DarFinSol","GLOBAL",1)~ EXTERN T1DAR25J T1DarFinSol2
-IF ~InParty("T1Dar") Global("T1DarRomanceActive","GLOBAL",2) Global("T1DarPregnant","GLOBAL",1) Global("T1DarFinSol","GLOBAL",0)~ DO ~SetGlobal("T1DarFinSol","GLOBAL",1)~ EXTERN T1DAR25J T1DarFinSol3
+IF ~InParty("T1Dar") !StateCheck("T1Dar",CD_STATE_NOTVALID) !Global("T1DarRomanceActive","GLOBAL",2) Global("T1DarFinSol","GLOBAL",0)~ DO ~SetGlobal("T1DarFinSol","GLOBAL",1)~ EXTERN T1DAR25J T1DarFinSol1
+IF ~InParty("T1Dar") !StateCheck("T1Dar",CD_STATE_NOTVALID) Global("T1DarRomanceActive","GLOBAL",2) Global("T1DarPregnant","GLOBAL",0) Global("T1DarFinSol","GLOBAL",0)~ DO ~SetGlobal("T1DarFinSol","GLOBAL",1)~ EXTERN T1DAR25J T1DarFinSol2
+IF ~InParty("T1Dar") !StateCheck("T1Dar",CD_STATE_NOTVALID) Global("T1DarRomanceActive","GLOBAL",2) Global("T1DarPregnant","GLOBAL",1) Global("T1DarFinSol","GLOBAL",0)~ DO ~SetGlobal("T1DarFinSol","GLOBAL",1)~ EXTERN T1DAR25J T1DarFinSol3
 END
 
 CHAIN T1DAR25J T1DarFinSol1
@@ -75,19 +70,19 @@ CHAIN T1DAR25J T1DarFinSol3.3
 COPY_TRANS FINSOL01 27
 
 EXTEND_BOTTOM FINSOL01 29
-  IF ~InParty("T1Dar") Global("T1DarPCGod","GLOBAL",0)~ DO ~SetGlobal("T1DarPCGod","GLOBAL",1)~ EXTERN T1DAR25J T1DarPCGod
+  IF ~InParty("T1Dar") !StateCheck("T1Dar",CD_STATE_NOTVALID) Global("T1DarPCGod","GLOBAL",0)~ DO ~SetGlobal("T1DarPCGod","GLOBAL",1)~ EXTERN T1DAR25J T1DarPCGod
 END
 
 EXTEND_BOTTOM FINSOL01 30
-  IF ~InParty("T1Dar") Global("T1DarPCGod","GLOBAL",0)~ DO ~SetGlobal("T1DarPCGod","GLOBAL",1)~ EXTERN T1DAR25J T1DarPCGod
+  IF ~InParty("T1Dar") !StateCheck("T1Dar",CD_STATE_NOTVALID) Global("T1DarPCGod","GLOBAL",0)~ DO ~SetGlobal("T1DarPCGod","GLOBAL",1)~ EXTERN T1DAR25J T1DarPCGod
 END
 
 EXTEND_BOTTOM FINSOL01 31
-  IF ~InParty("T1Dar") Global("T1DarPCGod","GLOBAL",0)~ DO ~SetGlobal("T1DarPCGod","GLOBAL",1)~ EXTERN T1DAR25J T1DarPCGod
+  IF ~InParty("T1Dar") !StateCheck("T1Dar",CD_STATE_NOTVALID) Global("T1DarPCGod","GLOBAL",0)~ DO ~SetGlobal("T1DarPCGod","GLOBAL",1)~ EXTERN T1DAR25J T1DarPCGod
 END
 
 EXTEND_BOTTOM FINSOL01 32
-  IF ~InParty("T1Dar") Global("T1DarPCNotGod","GLOBAL",0)~ DO ~SetGlobal("T1DarPCNotGod","GLOBAL",1)~ EXTERN T1DAR25J T1DarPCNotGod
+  IF ~InParty("T1Dar") !StateCheck("T1Dar",CD_STATE_NOTVALID) Global("T1DarPCNotGod","GLOBAL",0)~ DO ~SetGlobal("T1DarPCNotGod","GLOBAL",1)~ EXTERN T1DAR25J T1DarPCNotGod
 END
 
 CHAIN T1DAR25J T1DarPCGod
